@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POPOCHOS RESTAURANTE | El sabor que conquista cada día</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#fccb06',
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        glass: 'rgba(20, 20, 20, 0.65)'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --gold: #fccb06;
+            --gold-glow: rgba(252, 203, 6, 0.6);
+            --dark: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, #202000 0%, var(--dark) 70%);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+        /* Partículas Gastronómicas */
+        #particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(252, 203, 6, 0.08);
+            font-size: 1.5rem;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism General */
+        .glass-panel {
+            background: rgba(15, 15, 15, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(252, 203, 6, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Tesla UI Buttons */
+        .btn-tesla {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 2px 2px 5px rgba(255,255,255,0.05), 
+                        inset -3px -3px 7px rgba(0,0,0,0.8), 
+                        0 0 10px transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-tesla::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(252, 203, 6, 0.2), transparent);
+            transition: all 0.5s;
+        }
+        .btn-tesla:hover::before { left: 100%; }
+        
+        .btn-tesla.primary {
+            color: var(--gold);
+            border-color: rgba(252, 203, 6, 0.3);
+            box-shadow: 0 0 15px rgba(252, 203, 6, 0.2), inset 2px 2px 5px rgba(255,255,255,0.05);
+        }
+        .btn-tesla.primary:hover {
+            box-shadow: 0 0 30px var(--gold-glow), inset 2px 2px 5px rgba(255,255,255,0.05);
+            transform: translateY(-2px) scale(1.02);
+            text-shadow: 0 0 8px var(--gold);
+        }
+
+        /* Redes Sociales Hero */
+        .btn-social-hero {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .btn-wapp { color: #25D366; animation: pulse-wapp 2s infinite; border-color: rgba(37, 211, 102, 0.3); }
+        
+        .btn-fb { color: #1877F2; animation: pulse-fb 2.5s infinite; border-color: rgba(24, 119, 242, 0.3); animation-delay: 0.5s; }
+        .btn-fb:hover { box-shadow: 0 0 20px rgba(24, 119, 242, 0.6); }
+        
+        @keyframes pulse-wapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @keyframes pulse-fb {
+            0% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(24, 119, 242, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0); }
+        }
+
+        /* QR Futurista */
+        .qr-frame {
+            position: relative;
+            padding: 20px;
+            background: rgba(10, 10, 10, 0.8);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-radius: 20px;
+        }
+        .qr-frame::after {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--gold), transparent, var(--gold));
+            z-index: -1; border-radius: 22px;
+            animation: rotate-gradient 4s linear infinite;
+        }
+        .scanner-line {
+            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--gold);
+            box-shadow: 0 0 15px var(--gold);
+            animation: scan 3s ease-in-out infinite alternate;
+        }
+        @keyframes rotate-gradient { 100% { filter: hue-rotate(360deg); } }
+        @keyframes scan { 0% { top: 5%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 95%; opacity: 0; } }
+
+        /* Tarjetas Menú y Animaciones */
+        .menu-card {
+            transition: transform 0.4s, box-shadow 0.4s;
+            overflow: hidden;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.8), 0 0 20px rgba(252, 203, 6, 0.15);
+            border-color: rgba(252, 203, 6, 0.4);
+        }
+        .menu-card img {
+            transition: transform 0.6s ease;
+        }
+        .menu-card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Botones Inteligentes */
+        .btn-order {
+            width: 100%; padding: 12px; border-radius: 10px; font-weight: bold;
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .btn-order.active {
+            background: var(--gold); color: var(--dark);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+        .btn-order.active:hover {
+            background: #fff; color: var(--dark);
+            box-shadow: 0 0 25px #fff; transform: scale(1.02);
+        }
+        .btn-order.disabled {
+            background: #222; color: #666; cursor: not-allowed;
+            border: 1px solid #333;
+        }
+
+        /* Galería Horizontal */
+        .gallery-scroll {
+            display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+            gap: 1rem; padding-bottom: 1rem;
+            scrollbar-width: none;
+        }
+        .gallery-scroll::-webkit-scrollbar { display: none; }
+        .gallery-item {
+            flex: 0 0 auto; width: 280px; height: 350px; scroll-snap-align: center;
+            border-radius: 15px; overflow: hidden; position: relative;
+        }
+        @media (min-width: 768px) { .gallery-item { width: 350px; height: 450px; } }
+
+        /* Navegación */
+        nav {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(252, 203, 6, 0.1);
+        }
+        .nav-link {
+            position: relative; color: #ccc; transition: color 0.3s; white-space: nowrap;
+        }
+        .nav-link:hover { color: var(--gold); text-shadow: 0 0 8px var(--gold-glow); }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--gold); transition: width 0.3s; box-shadow: 0 0 5px var(--gold);
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Reseñas Slider */
+        .review-slide {
+            display: none; animation: fade-in 0.5s ease-in-out;
+        }
+        .review-slide.active { display: block; }
+        @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Efecto de texto neon */
+        .text-neon {
+            color: #fff;
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--gold), 0 0 40px var(--gold);
+        }
+        .text-gold { color: var(--gold); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Fondo de Partículas -->
+    <div id="particles"></div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="py-4 px-6 shadow-lg shadow-black/50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2 md:hidden">
+                <img src="https://i.postimg.cc/W3LvprPj/file-000000007040720e9f4ba534da62e3f8.png" alt="Logo Popochos" class="w-10 h-10 rounded-full bg-gold">
+            </div>
+            <div class="w-full overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+                <ul class="flex space-x-6 md:justify-center px-2">
+                    <li><a href="#hero" class="nav-link font-semibold text-sm">Inicio</a></li>
+                    <li><a href="#quienes-somos" class="nav-link font-semibold text-sm">Quiénes Somos</a></li>
+                    <li><a href="#menu-semanal" class="nav-link font-semibold text-sm">Menú Ejecutivo</a></li>
+                    <li><a href="#recomendado" class="nav-link font-semibold text-sm">Recomendado</a></li>
+                    <li><a href="#especiales" class="nav-link font-semibold text-sm">Especiales</a></li>
+                    <li><a href="#galeria" class="nav-link font-semibold text-sm">Galería</a></li>
+                    <li><a href="#resenas" class="nav-link font-semibold text-sm">Reseñas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ENCABEZADO HERO -->
+    <header id="hero" class="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-4 pt-10 pb-20">
+        <div class="glass-panel p-8 md:p-12 max-w-3xl w-full flex flex-col items-center relative">
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 w-48 h-48 bg-gold rounded-full opacity-20 blur-[60px]"></div>
+            
+            <img src="https://i.postimg.cc/W3LvprPj/file-000000007040720e9f4ba534da62e3f8.png" alt="Popochos Restaurante Logo" class="w-48 h-48 md:w-56 md:h-56 rounded-full object-cover bg-gold shadow-[0_0_30px_rgba(252,203,6,0.5)] mb-6 z-10">
+            
+            <h1 class="text-4xl md:text-6xl font-tech font-bold mb-2 tracking-wider text-neon text-center">POPOCHOS</h1>
+            <h2 class="text-xl md:text-2xl tracking-[0.3em] text-gray-300 mb-6 uppercase text-center pl-[0.3em]">Restaurante</h2>
+            
+            <p class="text-lg md:text-xl italic text-gold mb-10 font-light">"El sabor que conquista cada día"</p>
+
+            <div class="flex items-center justify-center gap-4 w-full">
+                <a href="https://wa.me/12233022161" target="_blank" class="btn-tesla btn-social-hero btn-wapp" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a href="tel:+12233022161" class="btn-tesla primary px-8 py-4 rounded-full text-lg md:text-xl font-bold flex items-center gap-3">
+                    <i class="fas fa-phone-alt animate-bounce"></i>
+                    LLAMAR AHORA
+                </a>
+
+                <a href="#" class="btn-tesla btn-social-hero btn-fb" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes-somos" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
+            
+            <button onclick="toggleSection('esencia')" class="btn-tesla primary px-8 py-4 rounded-full text-xl md:text-3xl font-tech font-bold flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 w-full max-w-xl group relative z-20">
+                <span>NUESTRA <span class="text-white group-hover:text-gold transition-colors">ESENCIA</span></span>
+                <i id="esencia-icon" class="fas fa-chevron-down transition-transform duration-500 text-gold mt-2 sm:mt-0"></i>
+            </button>
+            <p class="text-gray-400 mt-4 text-center">Descubre la historia y los valores que nos hacen únicos.</p>
+            <div class="w-24 h-1 bg-gold mx-auto mt-4 mb-10 rounded-full shadow-[0_0_10px_#fccb06]"></div>
+
+            <div id="esencia-content" class="w-full max-h-0 overflow-hidden transition-all duration-700 ease-in-out opacity-0 origin-top">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch pt-12 pb-4">
+                    <div class="glass-panel p-2 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-105 opacity-80">
+                    </div>
+                    
+                    <div class="flex flex-col gap-6 justify-center">
+                        <div class="glass-panel p-6 border-l-4 border-l-gold">
+                            <h3 class="text-xl font-bold text-gold mb-2"><i class="fas fa-history mr-2"></i>Nuestra Historia</h3>
+                            <p class="text-gray-300 text-sm leading-relaxed">Nacimos con la pasión de llevar los mejores sabores tradicionales a la mesa moderna. Popochos Restaurante es el resultado de años de dedicación, perfeccionando cada receta para ofrecer una experiencia gastronómica que conquiste paladares exigentes todos los días.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="glass-panel p-6 text-center">
+                                <i class="fas fa-bullseye text-3xl text-gold mb-3"></i>
+                                <h3 class="text-lg font-bold text-white mb-2">Misión</h3>
+                                <p class="text-xs text-gray-400">Deleitar a nuestros clientes con platillos elaborados con ingredientes de primera calidad y un servicio excepcional.</p>
+                            </div>
+                            <div class="glass-panel p-6 text-center">
+                                <i class="fas fa-eye text-3xl text-gold mb-3"></i>
+                                <h3 class="text-lg font-bold text-white mb-2">Visión</h3>
+                                <p class="text-xs text-gray-400">Ser reconocidos como el restaurante líder en la región por nuestra innovación, calidad y ambiente premium.</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-4 flex flex-wrap justify-around items-center gap-2 text-sm font-semibold text-gray-300">
+                            <span class="flex items-center gap-2"><i class="fas fa-check-circle text-gold"></i> Calidad</span>
+                            <span class="flex items-center gap-2"><i class="fas fa-check-circle text-gold"></i> Amor</span>
+                            <span class="flex items-center gap-2"><i class="fas fa-check-circle text-gold"></i> Pasión</span>
+                            <span class="flex items-center gap-2"><i class="fas fa-check-circle text-gold"></i> Servicio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÚ SEMANAL EJECUTIVO -->
+    <section id="menu-semanal" class="py-20 px-4 relative">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            
+            <button onclick="toggleSection('menu')" class="btn-tesla primary px-8 py-4 rounded-full text-xl md:text-3xl font-tech font-bold flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 w-full max-w-xl group relative z-20">
+                <span>MENÚ <span class="text-white group-hover:text-gold transition-colors">EJECUTIVO</span></span>
+                <i id="menu-icon" class="fas fa-chevron-down transition-transform duration-500 text-gold mt-2 sm:mt-0"></i>
+            </button>
+            <p class="text-gray-400 mt-4 text-center">Nuestras propuestas diarias preparadas con ingredientes frescos.</p>
+            <div class="w-24 h-1 bg-gold mx-auto mt-4 mb-10 rounded-full shadow-[0_0_10px_#fccb06]"></div>
+
+            <div id="menu-content" class="w-full max-h-0 overflow-hidden transition-all duration-700 ease-in-out opacity-0 origin-top">
+                <div id="weekly-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 pb-4">
+                    <!-- Se inyecta vía JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECOMENDADO SEMANAL -->
+    <section id="recomendado" class="py-20 px-4 relative">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            
+            <button onclick="toggleSection('recomendado')" class="btn-tesla primary px-8 py-4 rounded-full text-xl md:text-3xl font-tech font-bold flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 w-full max-w-xl group relative z-20">
+                <span>RECOMENDADO <span class="text-white group-hover:text-gold transition-colors">SEMANAL</span></span>
+                <i id="recomendado-icon" class="fas fa-chevron-down transition-transform duration-500 text-gold mt-2 sm:mt-0"></i>
+            </button>
+            <p class="text-gray-400 mt-4 text-center">Los platos favoritos y mejor valorados de la semana.</p>
+            <div class="w-24 h-1 bg-gold mx-auto mt-4 mb-10 rounded-full shadow-[0_0_10px_#fccb06]"></div>
+
+            <div id="recomendado-content" class="w-full max-h-0 overflow-hidden transition-all duration-700 ease-in-out opacity-0 origin-top">
+                <div id="recommended-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pb-4">
+                    <!-- Se inyecta vía JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLATOS ESPECIALES -->
+    <section id="especiales" class="py-20 px-4 relative">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            
+            <button onclick="toggleSection('especiales')" class="btn-tesla primary px-8 py-4 rounded-full text-xl md:text-3xl font-tech font-bold flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 w-full max-w-xl group relative z-20">
+                <span>NUESTROS <span class="text-white group-hover:text-gold transition-colors">ESPECIALES</span></span>
+                <i id="especiales-icon" class="fas fa-chevron-down transition-transform duration-500 text-gold mt-2 sm:mt-0"></i>
+            </button>
+            <p class="text-gray-400 mt-4 text-center">La más alta gastronomía para los paladares exigentes.</p>
+            <div class="w-24 h-1 bg-gold mx-auto mt-4 mb-10 rounded-full shadow-[0_0_10px_#fccb06]"></div>
+
+            <div id="especiales-content" class="w-full max-h-0 overflow-hidden transition-all duration-700 ease-in-out opacity-0 origin-top">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-4" id="specials-container">
+                    <!-- Inyectado vía JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="py-20 pl-4 md:pl-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto mb-10 pr-4 md:pr-8 flex flex-col sm:flex-row justify-between items-center sm:items-end gap-6">
+            <div class="text-center sm:text-left">
+                <h2 class="text-4xl font-tech font-bold text-white mb-2">GALERÍA <span class="text-gold">PREMIUM</span></h2>
+                <div class="w-20 h-1 bg-gold rounded-full shadow-[0_0_10px_#fccb06] mx-auto sm:mx-0"></div>
+            </div>
+            <div class="flex gap-4">
+                <button class="btn-tesla w-10 h-10 rounded-full flex items-center justify-center" onclick="scrollGallery(-300)"><i class="fas fa-chevron-left"></i></button>
+                <button class="btn-tesla w-10 h-10 rounded-full flex items-center justify-center" onclick="scrollGallery(300)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="gallery-scroll" id="gallery-container">
+            <!-- Inyectado por JS -->
+        </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section id="resenas" class="py-20 px-4 relative border-t border-gold/10">
+        <div class="absolute top-10 right-10 text-9xl text-gold opacity-5"><i class="fas fa-quote-right"></i></div>
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-tech font-bold text-white mb-2">LO QUE DICEN <span class="text-gold">NUESTROS CLIENTES</span></h2>
+            <div class="w-24 h-1 bg-gold mx-auto mt-4 mb-12 rounded-full shadow-[0_0_10px_#fccb06]"></div>
+            
+            <div class="glass-panel p-8 md:p-12 min-h-[250px] flex flex-col justify-center relative">
+                <div id="reviews-container">
+                    <!-- Se inyecta por JS -->
+                </div>
+                
+                <div class="flex justify-center gap-2 mt-8" id="review-dots">
+                    <!-- Puntos inyectados -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓDIGO QR FUTURISTA (Movido aquí) -->
+    <section id="qr" class="py-16 px-4">
+        <div class="max-w-xl mx-auto flex justify-center items-center">
+            <div class="flex flex-col items-center w-full">
+                <div class="glass-panel p-6 text-center w-full max-w-sm">
+                    <h3 class="text-2xl font-tech text-gold mb-6"><i class="fas fa-qrcode mr-2"></i> QR</h3>
+                    <div class="qr-frame w-64 h-64 mx-auto mb-4 flex items-center justify-center bg-black">
+                        <div class="scanner-line"></div>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MenuPopochos&color=fccb06&bgcolor=0a0a0a" alt="" class="w-full h-full opacity-80 mix-blend-screen">
+                    </div>
+                    <p class="text-sm text-gray-400">Escanea este código para acceder a nuestra tarjeta digital</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-[#050505] pt-16 border-t-2 border-gold relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gold shadow-[0_0_20px_#fccb06]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
+            <img src="https://i.postimg.cc/W3LvprPj/file-000000007040720e9f4ba534da62e3f8.png" alt="Mini Logo Popochos" class="w-20 h-20 rounded-full bg-gold mb-4 opacity-80">
+            <h2 class="text-xl md:text-2xl font-tech font-bold tracking-widest text-white mb-6 text-center pl-[0.1em]">POPOCHOS <span class="text-gold">RESTAURANTE</span></h2>
+            
+            <div class="flex gap-6 mb-10">
+                <a href="#" class="text-gray-400 hover:text-gold text-xl transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/12233022161" target="_blank" class="text-gray-400 hover:text-gold text-xl transition-colors"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="text-gray-400 hover:text-gold text-xl transition-colors"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        
+        <div class="bg-black py-6 text-center border-t border-white/5">
+            <p class="text-gray-500 text-sm">© 2026 POPOCHOS RESTAURANTE. Todos los derechos reservados.</p>
+            <p class="text-gold/50 text-xs mt-2 font-tech tracking-wider">Desarrollado con tecnología digital premium.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. GENERADOR DE PARTÍCULAS
+        const particlesContainer = document.getElementById('particles');
+        const icons = ['fa-utensils', 'fa-leaf', 'fa-pepper-hot', 'fa-circle', 'fa-star'];
+        for(let i = 0; i < 25; i++) {
+            let p = document.createElement('i');
+            p.className = `fas ${icons[Math.floor(Math.random() * icons.length)]} particle`;
+            p.style.left = `${Math.random() * 100}vw`;
+            p.style.animationDuration = `${Math.random() * 15 + 10}s`;
+            p.style.animationDelay = `${Math.random() * 5}s`;
+            p.style.fontSize = `${Math.random() * 1 + 0.5}rem`;
+            particlesContainer.appendChild(p);
+        }
+
+        const currentDayIndex = new Date().getDay();
+        const daysData = [
+            { id: 1, name: 'Lunes', dish: 'Pechuga a la Plancha', desc: 'Con ensalada fresca y puré de papa.', price: '$18.000', img: 'https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?auto=format&fit=crop&w=400&q=80' },
+            { id: 2, name: 'Martes', dish: 'Cerdo Agridulce', desc: 'Acompañado de arroz blanco y vegetales.', price: '$18.000', img: 'https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=400&q=80' },
+            { id: 3, name: 'Miércoles', dish: 'Sopa de Lentejas', desc: 'Con carne asada, arroz y aguacate.', price: '$18.000', img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=80' },
+            { id: 4, name: 'Jueves', dish: 'Pasta Boloñesa', desc: 'Pasta artesanal con pan de ajo.', price: '$18.000', img: 'https://images.unsplash.com/photo-1621996316564-4694fb21ae13?auto=format&fit=crop&w=400&q=80' },
+            { id: 5, name: 'Viernes', dish: 'Mojarra Frita', desc: 'Con patacón, arroz con coco y ensalada.', price: '$22.000', img: 'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=400&q=80' }
+        ];
+
+        const renderWeeklyMenu = () => {
+            const container = document.getElementById('weekly-container');
+            daysData.forEach(day => {
+                const isActive = day.id === currentDayIndex;
+                const btnClass = isActive ? 'btn-order active' : 'btn-order disabled';
+                const btnText = isActive ? '<i class="fas fa-shopping-cart mr-2"></i> PEDIR AHORA' : `Disponible el ${day.name}`;
+                const glowClass = isActive ? 'ring-2 ring-gold shadow-[0_0_15px_rgba(252,203,6,0.3)]' : 'opacity-70 grayscale-[30%]';
+                container.innerHTML += `<div class="glass-panel menu-card flex flex-col h-full ${glowClass}"><div class="relative h-40 overflow-hidden rounded-t-[18px]"><img src="${day.img}" alt="" class="w-full h-full object-cover"><div class="absolute top-2 left-2 bg-black/80 text-gold text-xs font-bold px-3 py-1 rounded-full border border-gold/50">${day.name}</div></div><div class="p-4 flex flex-col flex-grow"><h4 class="text-lg font-bold text-white mb-1">${day.dish}</h4><p class="text-xs text-gray-400 flex-grow mb-3">${day.desc}</p><div class="flex justify-between items-center mb-4"><span class="text-gold font-tech font-bold text-lg">${day.price}</span></div><button class="${btnClass}" ${!isActive ? 'disabled' : ''}>${btnText}</button></div></div>`;
+            });
+        };
+
+        const recommendedData = [
+            { dish: 'Ceviche Mixto', desc: 'Camarón y pescado con toque cítrico.', price: '$25.000', img: 'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=400&q=80' },
+            { dish: 'Lomo Saltado', desc: 'Trozos de res flambeados con vegetales.', price: '$28.000', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80' },
+            { dish: 'Pollo al Champiñón', desc: 'Bañado en salsa cremosa de champiñones.', price: '$24.000', img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' }
+        ];
+
+        const renderRecommended = () => {
+            const container = document.getElementById('recommended-container');
+            recommendedData.forEach(item => {
+                container.innerHTML += `<div class="glass-panel menu-card flex flex-col"><div class="relative h-48 overflow-hidden rounded-t-[18px]"><img src="${item.img}" alt="" class="w-full h-full object-cover"></div><div class="p-5 flex flex-col flex-grow"><h4 class="text-xl font-bold text-white mb-2">${item.dish}</h4><p class="text-sm text-gray-400 flex-grow mb-4">${item.desc}</p><div class="flex justify-between items-center mb-4"><span class="text-gold font-tech font-bold text-xl">${item.price}</span></div><button class="btn-order active"><i class="fas fa-shopping-cart mr-2"></i> PEDIR AHORA</button></div></div>`;
+            });
+        };
+
+        const specialsData = [
+            { dish: 'Bandeja Paisa Premium', desc: 'Frijol, chicharrón carnudo, chorizo, huevo, aguacate y arepa.', price: '$32.000', img: 'https://fakeimg.pl/400x300/111/fccb06/?text=[Bandeja+Paisa]&font=montserrat', chef: true },
+            { dish: 'Costillas BBQ', desc: 'Horneadas a fuego lento, con papas rústicas.', price: '$38.000', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80', chef: true }
+        ];
+
+        const renderSpecials = () => {
+            const container = document.getElementById('specials-container');
+            specialsData.forEach(item => {
+                const chefBadge = item.chef ? `<div class="absolute top-3 right-3 bg-gold text-dark text-xs font-bold px-3 py-1 rounded-full shadow-[0_0_10px_#fccb06] z-10"><i class="fas fa-crown mr-1"></i> Chef</div>` : '';
+                container.innerHTML += `<div class="glass-panel menu-card relative overflow-hidden group">${chefBadge}<div class="h-48 overflow-hidden"><img src="${item.img}" alt="" class="w-full h-full object-cover"></div><div class="p-5"><h4 class="font-bold text-white text-lg mb-1">${item.dish}</h4><p class="text-xs text-gray-400 h-10">${item.desc}</p><div class="flex justify-between items-center mt-4"><span class="text-gold font-tech font-bold text-lg">${item.price}</span><button class="btn-tesla primary px-4 py-2 rounded-lg text-xs font-bold">PEDIR</button></div></div></div>`;
+            });
+        };
+
+        const renderGallery = () => {
+            const container = document.getElementById('gallery-container');
+            const keywords = ['food', 'steak', 'burger', 'pasta', 'fish', 'dessert', 'coffee', 'dining'];
+            for(let i=0; i<12; i++) {
+                container.innerHTML += `<div class="gallery-item glass-panel group cursor-pointer"><img loading="lazy" src="https://source.unsplash.com/random/400x500/?${keywords[i%8]}&sig=${i}" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i class="fas fa-search-plus text-3xl text-gold"></i></div></div>`;
+            }
+        };
+
+        const scrollGallery = (amount) => { document.getElementById('gallery-container').scrollBy({ left: amount, behavior: 'smooth' }); };
+
+        const reviewsData = [
+            { text: "Excelente servicio y comida espectacular.", name: "Carlos M." },
+            { text: "El mejor menú ejecutivo de la ciudad.", name: "Ana P." }
+        ];
+
+        const renderReviews = () => {
+            const container = document.getElementById('reviews-container');
+            reviewsData.forEach((rev, index) => {
+                container.innerHTML += `<div class="review-slide ${index === 0 ? 'active' : ''}" id="review-${index}"><div class="text-gold text-xl mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-xl md:text-2xl text-white italic mb-6">"${rev.text}"</p><div class="flex items-center justify-center gap-3"><div class="w-10 h-10 rounded-full bg-gray-800 border border-gold flex items-center justify-center text-gold font-bold">${rev.name.charAt(0)}</div><div><p class="text-white font-bold text-sm">${rev.name}</p></div></div></div>`;
+            });
+        };
+
+        let currentReview = 0;
+        const rotateReviews = () => {
+            document.getElementById(`review-${currentReview}`).classList.remove('active');
+            currentReview = (currentReview + 1) % reviewsData.length;
+            document.getElementById(`review-${currentReview}`).classList.add('active');
+        };
+
+        const toggleSection = (id) => {
+            const content = document.getElementById(`${id}-content`);
+            const icon = document.getElementById(`${id}-icon`);
+            if (content.classList.contains('max-h-0')) {
+                content.classList.remove('max-h-0', 'opacity-0');
+                content.classList.add('max-h-[8000px]', 'opacity-100');
+                if (icon) icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('max-h-0', 'opacity-0');
+                content.classList.remove('max-h-[8000px]', 'opacity-100');
+                if (icon) icon.classList.remove('rotate-180');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderWeeklyMenu(); renderRecommended(); renderSpecials(); renderGallery(); renderReviews();
+            setInterval(rotateReviews, 5000);
+        });
+    </script>
+</body>
+</html>
